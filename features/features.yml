@@ -82,8 +82,38 @@ features:
     title: "Constitution missions"
     description: "One direction statement and exactly three numbered missions in constitution §1, with matching README and AGENTS.md taglines linked to that section."
     implemented: true
-    status: planned
+    status: shipped
     prd: [MR1]
     surface: docs
     link: "docs/constitution.md"
     docs: "PRD.md"
+  - id: EDGP-009
+    title: "Bulk backfill from SEC nightly archives"
+    description: "Full backfill from SEC's nightly submissions.zip and companyfacts.zip, skipped when the archive is unchanged (ETag / Last-Modified); per-company fetches (EDGP-002) stay the path for deltas. Issue #20."
+    implemented: false
+    status: planned
+    prd: [FR7]
+    surface: infra
+    docs: PRD.md
+    tags: [phase-2]
+    date: 2026-12-02
+  - id: EDGP-010
+    title: "Provenance on every staging and mart row"
+    description: "CIK, accession number, form, filed date, source URL, fetch time and payload checksum on every filing-derived row, plus value_kind; dbt tests keep estimates out of the reported-facts mart. Issue #21."
+    implemented: false
+    status: planned
+    prd: [FR8]
+    surface: infra
+    docs: PRD.md
+    tags: [phase-2]
+    date: 2026-12-02
+  - id: EDGP-011
+    title: "Filing-text feed for law-ai"
+    description: "Primary filing documents and their sectioned plain text, optionally discovered through EDGAR full-text search, exported as a filing_text mart for law-ai. Issue #22."
+    implemented: false
+    status: planned
+    prd: [FR9]
+    surface: infra
+    docs: PRD.md
+    tags: [phase-3]
+    date: 2026-12-02

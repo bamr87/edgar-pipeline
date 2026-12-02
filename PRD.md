@@ -12,6 +12,7 @@ A modern data stack in miniature: ingest EDGAR filings, model them with dbt on D
 | --- | --- | --- |
 | 0.1 | 2026-10-28 | Initial requirements and phased roadmap (repo foundation). |
 | 0.2 | 2026-11-16 | Added §1.1 missions (amendment record in docs/amendments/). |
+| 0.3 | 2026-12-02 | Planned FR7-FR9 (bulk backfill, provenance, filing text for law-ai) from the Daily Repo Deep Dive. |
 
 ## 1.1 Missions
 
@@ -56,11 +57,14 @@ Phases are the build order: an agent picks the earliest unserved requirement fir
 
 - FR3: Dagster assets for raw submissions and company facts
 - FR4: dbt project on DuckDB with staging and mart models
+- FR7: Full backfill from SEC's nightly bulk archives (`submissions.zip`, `companyfacts.zip`), skipped when unchanged (ETag / Last-Modified), with per-company fetches (FR2) kept for deltas
+- FR8: Every staging and mart row derived from a filing carries provenance (CIK, accession number, form, filed date, source URL, fetch time, payload checksum) and a `value_kind`; estimates never enter the reported-facts mart
 
 ### 4.3 Phase 3 — Fleet integration
 
 - FR5: MLflow-tracked baseline model on filing features
 - FR6: Export marts consumed by fredgar-ai and law-ai
+- FR9: Fetch primary filing documents and their sectioned plain text (optionally discovered through EDGAR full-text search) as a `filing_text` mart for law-ai
 
 ### 4.4 Non-functional
 
@@ -82,7 +86,10 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | [EDGP-005](features/features.yml) | MLflow-tracked baseline model on filing features | planned | [`PRD.md`](PRD.md) | FR5 |
 | [EDGP-006](features/features.yml) | Export marts consumed by fredgar-ai and law-ai | planned | [`PRD.md`](PRD.md) | FR6 |
 | [EDGP-007](features/features.yml) | Standard CI gate | shipped | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | NFR1 |
-| [EDGP-008](features/features.yml) | Constitution missions | planned | [`docs/constitution.md`](docs/constitution.md) · [`PRD.md`](PRD.md) | MR1 |
+| [EDGP-008](features/features.yml) | Constitution missions | shipped | [`docs/constitution.md`](docs/constitution.md) · [`PRD.md`](PRD.md) | MR1 |
+| [EDGP-009](features/features.yml) | Bulk backfill from SEC nightly archives | planned | [`PRD.md`](PRD.md) | FR7 |
+| [EDGP-010](features/features.yml) | Provenance on every staging and mart row | planned | [`PRD.md`](PRD.md) | FR8 |
+| [EDGP-011](features/features.yml) | Filing-text feed for law-ai | planned | [`PRD.md`](PRD.md) | FR9 |
 
 **Requirement → feature trace**
 
@@ -96,4 +103,7 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | FR6 | EDGP-006 |
 | NFR1 | EDGP-007 |
 | MR1 | EDGP-008 |
+| FR7 | EDGP-009 |
+| FR8 | EDGP-010 |
+| FR9 | EDGP-011 |
 <!-- features:end -->
