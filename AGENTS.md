@@ -25,7 +25,7 @@ Python 3.11 or later. The second command adds the `orchestration` extra (Dagster
 
 ## Layout
 
-- `docs/` — constitution, amendments, ADRs
+- `docs/` — constitution, amendments, ADRs, `DATA-SOURCES.md` (SEC endpoints, fair-access rules, comparable tools)
 - `features/features.yml` — the feature catalog (prefix `EDGP-`)
 - `PRD.md` — requirements (FRn/NFRn) and the phased roadmap
 - `.github/` — CI, the `@claude` handler, the `evolve` lane (off by default), issue forms
