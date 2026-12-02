@@ -51,6 +51,10 @@ Settings come from environment variables, and [.env.example](.env.example) lists
 export EDGAR_USER_AGENT='Acme Research jane@example.com'
 ```
 
+## Data sources
+
+[docs/DATA-SOURCES.md](docs/DATA-SOURCES.md) lists the SEC endpoints the pipeline reads or plans to read, the fair-access rules every request follows, and the open-source EDGAR tools compared before building.
+
 ## How it grows
 
 The roadmap lives in [PRD.md](PRD.md) and [features/features.yml](features/features.yml) (ids `EDGP-NNN`, most `status: planned`). Work arrives as pull requests from the hub's evolution and fan-out loops, the `@claude` handler, or the local `evolve` lane (off until `EVOLVE_ENABLED=true`). A human merges every PR. Rules: [docs/constitution.md](docs/constitution.md) · agent guide: [AGENTS.md](AGENTS.md) · every document: [docs/README.md](docs/README.md).
